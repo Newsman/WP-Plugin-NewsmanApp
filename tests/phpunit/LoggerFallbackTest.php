@@ -87,22 +87,42 @@ class LoggerFallbackTest extends NewsmanTestCase {
 	}
 
 	/**
-	 * Lines written to the PHP error log, without the date PHP adds.
+	 * Lines written to the PHP error log, without the date PHP adds. On a network the
+	 * "(blog N)" tag after the level is left out unless $raw is true (see
+	 * test_multisite_entries_name_the_site()).
 	 *
+	 * @param bool $raw Keep the site tag.
 	 * @return string[]
 	 */
-	private function logged_lines() {
+	private function logged_lines( $raw = false ) {
 		clearstatcache();
 		if ( ! file_exists( $this->log_file ) ) {
 			return array();
 		}
 		$lines = file( $this->log_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES );
 		return array_map(
-			function ( $line ) {
-				return preg_replace( '/^\[[^\]]+\] /', '', $line );
+			function ( $line ) use ( $raw ) {
+				$line = preg_replace( '/^\[[^\]]+\] /', '', $line );
+				if ( ! $raw && is_multisite() ) {
+					$line = preg_replace( '/^(\[NewsMAN\] [A-Z]+) \(blog \d+\)/', '$1', $line );
+				}
+				return $line;
 			},
 			$lines ? $lines : array()
 		);
+	}
+
+	/**
+	 * On a network each entry names the site that wrote it.
+	 */
+	public function test_multisite_entries_name_the_site() {
+		if ( ! is_multisite() ) {
+			$this->markTestSkipped( 'Run the suite with WP_MULTISITE=1.' );
+		}
+		$logger = $this->make_logger();
+		$logger->error( 'From a site' );
+
+		$this->assertSame( array( '[NewsMAN] ERROR (blog ' . get_current_blog_id() . ') From a site' ), $this->logged_lines( true ) );
 	}
 
 	/**
@@ -223,7 +243,8 @@ class LoggerFallbackTest extends NewsmanTestCase {
 		$lines = $this->logged_lines();
 		$this->assertCount( 1, $lines );
 		$this->assertStringStartsWith( '[NewsMAN] ERROR first line second line xxx', $lines[0] );
-		$this->assertSame( Logger::FALLBACK_MAX_LENGTH + 3, strlen( $lines[0] ) );
+		// The limit counts the whole entry, with the "(blog N)" tag on a network.
+		$this->assertSame( Logger::FALLBACK_MAX_LENGTH + 3, strlen( $this->logged_lines( true )[0] ) );
 		$this->assertStringEndsWith( '...', $lines[0] );
 	}
 

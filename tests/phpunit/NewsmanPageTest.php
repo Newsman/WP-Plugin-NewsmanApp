@@ -19,6 +19,10 @@ class NewsmanPageTest extends NewsmanTestCase {
 		parent::set_up();
 		add_filter( 'pre_http_request', array( $this, 'fake_newsman_api' ), 10, 3 );
 		wp_set_current_user( $this->create_user( 'administrator', 'page-admin@example.org', 'Page', 'Admin' ) );
+		// On a network only super admins may view Site Health, as in WordPress.
+		if ( is_multisite() ) {
+			grant_super_admin( get_current_user_id() );
+		}
 		delete_option( LastRun::OPTION_NAME );
 		update_option( 'blogname', 'Shop <i>Test</i>' );
 	}

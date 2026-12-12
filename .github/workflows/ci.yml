@@ -56,7 +56,7 @@ jobs:
         run: vendor/bin/phpcs
 
   phpunit:
-    name: PHPUnit ${{ matrix.php }}${{ matrix.woocommerce == 'yes' && ' + WooCommerce' || ' (WordPress only)' }}
+    name: PHPUnit ${{ matrix.php }}${{ matrix.woocommerce == 'yes' && ' + WooCommerce' || ' (WordPress only)' }}${{ matrix.multisite == 'yes' && ' multisite' || '' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -68,6 +68,9 @@ jobs:
             woocommerce: 'yes'
           - php: '8.4'
             woocommerce: 'no'
+          - php: '8.4'
+            woocommerce: 'yes'
+            multisite: 'yes'
     services:
       mysql:
         image: mysql:8.0
@@ -107,4 +110,6 @@ jobs:
         run: tests/bin/install-woocommerce.sh
 
       - name: Run PHPUnit
+        env:
+          WP_MULTISITE: ${{ matrix.multisite == 'yes' && '1' || '0' }}
         run: vendor/bin/phpunit
