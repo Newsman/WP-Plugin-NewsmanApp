@@ -5,7 +5,7 @@ Tags: newsman, email, subscribers, sync, newsletter
 Requires at least: 3.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.7.44
+Stable tag: 3.7.45
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Languages: English (US), Romanian
@@ -113,6 +113,10 @@ Go to Remarketing Tab and paste your NewsMAN Remarketing ID (you can find those 
 Login to your acccount on [https://www.newsman.com](https://www.newsman.com/ "Smart Email Service Provider - Send and track your newsletters") and go to `General Settings -> API Keys`. There is a list of generated API Keys. Generate a new API Key for the WordPress plugin.
 
 == Changelog ==
+
+= 3.7.45 =
+* Fix: a purchase was sent to NewsMAN twice when its first sending failed on the order received page (for example a short loss of connection) and the page was viewed again soon after. The order is now marked as sent once the purchase reaches NewsMAN, and the failed request is taken out of the NewsMAN tracker's retry queue so it is not sent later.
+* Tests for the change.
 
 = 3.7.44 =
 * Fix: saving the NewsMAN Settings, Remarketing or SMS page no longer empties the options of the sections the page does not show. Before, while a plugin was inactive (Elementor, Contact Form 7, Flamingo, WPForms, Gravity Forms, WooCommerce, Action Scheduler or a courier plugin), saving the page turned off its NewsMAN options (for example "Use Elementor Integration"), and saving the SMS page with Use SMS off emptied the SMS list chosen on the Sync page. These options now keep their values until their section is shown and saved again.

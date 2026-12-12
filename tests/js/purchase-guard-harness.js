@@ -8,7 +8,9 @@
  *   then runs the callback;
  * - a purchase from a visitor without a tracking id is dropped;
  * - a purchase hit is listed in _nzm.stats.requests, kept in localStorage
- *   nzm_retry until an OK response, then _nzm.onPurchase() fires.
+ *   nzm_retry until an OK response, then _nzm.onPurchase() fires; every hit
+ *   has its own URL (rts time stamp) and an OK response removes only the
+ *   entry of that URL, so a failed hit of an earlier view stays queued.
  *
  * Usage: node purchase-guard-harness.js <script.js> '<scenario JSON>'
  *
@@ -35,6 +37,7 @@ const scenario = JSON.parse(process.argv[3]);
 
 const store = Object.assign({}, scenario.storage || {});
 let cookies = '';
+let hitSeq = 0;
 
 function createStorage() {
 	return {
@@ -159,18 +162,24 @@ function runView(view) {
 				return;
 			}
 			const id = String(current.data.id);
-			const url = 'https://t.newsmanapp.com/jt/hit.gif?p%5Bpa%5D=purchase&p%5Bti%5D=' + encodeURIComponent(id);
+			hitSeq++;
+			const url = 'https://t.newsmanapp.com/jt/hit.gif?rts=' + hitSeq + '&p%5Bpa%5D=purchase&p%5Bti%5D=' + encodeURIComponent(id);
 			result.purchaseHits++;
 			result.purchaseIds.push(id);
 			tracker.stats.requests.push(url);
 			const retry = readRetry();
-			retry.push({ url, tries: 0 });
+			retry.push({ url, tries: 1 });
 			writeRetry(retry);
 			setTimeoutFake(() => {
 				if ('fail' === view.response) {
 					return;
 				}
-				writeRetry(readRetry().filter((entry) => entry.url !== url));
+				const pending = readRetry();
+				const index = pending.findIndex((entry) => entry && entry.url === url);
+				if (index !== -1) {
+					pending.splice(index, 1);
+					writeRetry(pending);
+				}
 				if (typeof win._nzm.onPurchase === 'function') {
 					win._nzm.onPurchase();
 				}

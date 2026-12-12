@@ -328,6 +328,19 @@ class PurchaseScriptTest extends NewsmanTestCase {
 	}
 
 	/**
+	 * URLs waiting in the tracker's retry queue.
+	 *
+	 * @param array $result Harness result.
+	 * @return array
+	 */
+	private function queued_urls( $result ) {
+		if ( empty( $result['storage']['nzm_retry'] ) ) {
+			return array();
+		}
+		return array_values( array_column( json_decode( $result['storage']['nzm_retry'], true ), 'url' ) );
+	}
+
+	/**
 	 * A visitor the tracker does not know yet: identify first, then exactly one
 	 * purchase; the order is marked and a reload sends no purchase.
 	 */
@@ -382,6 +395,98 @@ class PurchaseScriptTest extends NewsmanTestCase {
 		$this->assertSame( 1, $result['views'][1]['purchaseHits'] );
 		$this->assertSame( 0, $result['views'][2]['purchaseHits'] );
 		$this->assertSame( array( (string) $order->get_order_number() ), $this->sent_orders( $result ) );
+		$this->assertSame( array(), $this->queued_urls( $result ), 'The failed request of the first view is not retried.' );
+	}
+
+	/**
+	 * While every request of this order failed nothing is marked or dropped from
+	 * the tracker's queue; the first view that delivers marks the order.
+	 */
+	public function test_purchase_failing_twice_stays_queued_until_delivered() {
+		$order  = $this->create_order();
+		$failed = $this->run_in_tracker(
+			$this->render( $order ),
+			array(
+				'views' => array(
+					array( 'response' => 'fail' ),
+					array( 'response' => 'fail' ),
+				),
+			)
+		);
+		$this->assertSame( array(), $this->sent_orders( $failed ) );
+		$this->assertCount( 2, $this->queued_urls( $failed ) );
+
+		$result = $this->run_in_tracker(
+			$this->render( $order ),
+			array(
+				'views' => array(
+					array( 'response' => 'fail' ),
+					array( 'response' => 'fail' ),
+					array(),
+					array(),
+				),
+			)
+		);
+		$this->assertSame( array( 1, 1, 1, 0 ), array_column( $result['views'], 'purchaseHits' ) );
+		$this->assertSame( array( (string) $order->get_order_number() ), $this->sent_orders( $result ) );
+		$this->assertSame( array(), $this->queued_urls( $result ) );
+	}
+
+	/**
+	 * Marking the order drops from the tracker's queue only the requests of this
+	 * order: other orders (also one whose number starts with this one), other
+	 * events and entries the guard does not know stay.
+	 */
+	public function test_marking_keeps_the_other_queued_requests() {
+		$order  = $this->create_order();
+		$number = (string) $order->get_order_number();
+		$queue  = array(
+			array(
+				'url'   => 'https://t.newsmanapp.com/jt/hit.gif?rts=900&p%5Bpa%5D=purchase&p%5Bti%5D=' . $number,
+				'tries' => 2,
+			),
+			array(
+				'url'   => 'https://t.newsmanapp.com/jt/hit.gif?rts=901&p%5Bpa%5D=purchase&p%5Bti%5D=' . $number . '9',
+				'tries' => 1,
+			),
+			array(
+				'url'     => 'https://t.newsmanapp.com/jt/hit.gif?rts=902&p%5Bpa%5D=set_cart',
+				'tries'   => 1,
+				'payload' => array( 'products' => array() ),
+			),
+		);
+		$result = $this->run_in_tracker(
+			$this->render( $order ),
+			array(
+				'storage' => array( 'nzm_retry' => wp_json_encode( $queue ) ),
+				'views'   => array( array( 'cookie' => true ), array() ),
+			)
+		);
+
+		$this->assertSame( array( 1, 0 ), array_column( $result['views'], 'purchaseHits' ) );
+		$this->assertSame( array( $number ), $this->sent_orders( $result ) );
+		$this->assertSame( array( $queue[1]['url'], $queue[2]['url'] ), $this->queued_urls( $result ) );
+		$kept = json_decode( $result['storage']['nzm_retry'], true );
+		$this->assertSame( $queue[2], $kept[1], 'Kept entries are not changed.' );
+	}
+
+	/**
+	 * A queue the guard cannot read is left alone and nothing is marked.
+	 */
+	public function test_unreadable_queue_is_not_marked_or_changed() {
+		$order  = $this->create_order();
+		$queue  = wp_json_encode( array( 'not-an-entry' ) );
+		$result = $this->run_in_tracker(
+			$this->render( $order ),
+			array(
+				'storage' => array( 'nzm_retry' => $queue ),
+				'views'   => array( array( 'cookie' => true ) ),
+			)
+		);
+
+		$this->assertSame( 1, $result['views'][0]['purchaseHits'] );
+		$this->assertSame( array(), $this->sent_orders( $result ) );
+		$this->assertStringStartsWith( '["not-an-entry"', $result['storage']['nzm_retry'] );
 	}
 
 	/**
