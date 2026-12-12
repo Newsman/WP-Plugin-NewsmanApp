@@ -3,7 +3,7 @@ Contributors: newsmanapp
 Donate link: 
 Tags: newsman, email, subscribers, sync, newsletter
 Requires at least: 3.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 3.7.44
 License: GPLv2 or later
@@ -118,6 +118,7 @@ Login to your acccount on [https://www.newsman.com](https://www.newsman.com/ "Sm
 * Fix: saving the NewsMAN Settings, Remarketing or SMS page no longer empties the options of the sections the page does not show. Before, while a plugin was inactive (Elementor, Contact Form 7, Flamingo, WPForms, Gravity Forms, WooCommerce, Action Scheduler or a courier plugin), saving the page turned off its NewsMAN options (for example "Use Elementor Integration"), and saving the SMS page with Use SMS off emptied the SMS list chosen on the Sync page. These options now keep their values until their section is shown and saved again.
 * Developers: new filter newsman_admin_settings_not_shown_form_fields.
 * Tests for the change.
+* Tested up to WordPress 7.2.
 
 = 3.7.43 =
 * New setting Anonymise in NewsMAN when users are deleted (Settings > Subscribe to Newsletter), on by default. Turn it off to unsubscribe the email address of deleted users instead of anonymising it, for example when a cleanup plugin deletes users. Tools > Erase Personal Data always anonymises.
