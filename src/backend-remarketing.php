@@ -51,6 +51,7 @@ $form_values = $this->get_form_values();
 		<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin.php?page=NewsmanRemarketing' ) ); ?>">
 			<input type="hidden" id="_wpnonce" name="_wpnonce" value="<?php echo esc_html( $this->new_nonce ); ?>" />
 			<input type="hidden" name="<?php echo esc_attr( $this->form_id ); ?>" value="Y" />
+			<?php $this->the_shown_section_input( 'form' ); ?>
 			<h2>Remarketing</h2>
 			<?php foreach ( $this->get_backend_messages() as $message ) : ?>
 				<div class="<?php echo ( is_array( $message ) && isset( $message['status'] ) ) ? esc_attr( $message['status'] ) : ''; ?>">
@@ -99,6 +100,7 @@ $form_values = $this->get_form_values();
 						<td>
 							<input name="newsman_remarketingsendtelephone" type="checkbox"
 								id="newsman_remarketingsendtelephone" <?php echo ( ! empty( $form_values['newsman_remarketingsendtelephone'] ) && 'on' === $form_values['newsman_remarketingsendtelephone'] ) ? 'checked' : ''; ?>/>
+							<?php $this->the_shown_section_input( 'woocommerce' ); ?>
 							<p class="description"><?php echo esc_html__( 'Send subscribers (e-mail lists) telephone numbers and telephone numbers of customers that made orders.', 'newsman' ); ?></p>
 						</td>
 					</tr>
@@ -120,6 +122,7 @@ $form_values = $this->get_form_values();
 							<td>
 								<input name="newsman_remarketingexportwordpresssubscribers" type="checkbox"
 										id="newsman_remarketingexportwordpresssubscribers" <?php echo ( ! empty( $form_values['newsman_remarketingexportwordpresssubscribers'] ) && 'on' === $form_values['newsman_remarketingexportwordpresssubscribers'] ) ? 'checked' : ''; ?>/>
+								<?php $this->the_shown_section_input( 'action_scheduler' ); ?>
 								<p class="description"><?php echo esc_html__( 'Optional. Include WordPress users with the subscriber role when syncing subscribers.', 'newsman' ); ?></p>
 							</td>
 						</tr>
@@ -164,6 +167,7 @@ $form_values = $this->get_form_values();
 								<label class="nzm-label" for="newsman_remarketingproductattributes"><?php echo esc_html__( 'Export Additional Product Attributes', 'newsman' ); ?></label>
 							</th>
 							<td>
+								<?php $this->the_shown_section_input( 'product_attributes' ); ?>
 								<select class="nzm-multiple-select" name="newsman_remarketingproductattributes[]" id="newsman_remarketingproductattributes" multiple="multiple">
 									<?php
 									$attribute_taxonomies = wc_get_attribute_taxonomies();

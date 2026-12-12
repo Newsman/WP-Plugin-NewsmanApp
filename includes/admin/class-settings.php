@@ -124,6 +124,23 @@ class Settings {
 	public $form_fields = array();
 
 	/**
+	 * Form fields shown only in some cases, by form section: section name => field names.
+	 *
+	 * The page shows a section only when its plugin is active (WooCommerce, Elementor, ...). When
+	 * the submitted form did not show a section, saving keeps the stored values of its fields.
+	 *
+	 * @var array
+	 */
+	public $section_form_fields = array();
+
+	/**
+	 * Form fields that the last init_form_values_from_post() found not shown, so not saved.
+	 *
+	 * @var array
+	 */
+	protected $not_shown_form_fields = array();
+
+	/**
 	 * Form values
 	 *
 	 * @var array
@@ -704,6 +721,47 @@ class Settings {
 	}
 
 	/**
+	 * Print the hidden input that tells the save the form shows a section.
+	 *
+	 * Every form prints the section "form", so that a save can tell a form that shows none of the
+	 * optional sections from a form posted without these inputs.
+	 *
+	 * @param string $section Section name, a key of $section_form_fields or "form".
+	 * @return void
+	 */
+	public function the_shown_section_input( $section ) {
+		echo '<input type="hidden" name="newsman_shown_sections[]" value="' . esc_attr( $section ) . '" />';
+	}
+
+	/**
+	 * Form fields of the sections that the submitted form did not show.
+	 *
+	 * A form posted without the newsman_shown_sections inputs saves every field, as before.
+	 *
+	 * @return array
+	 */
+	public function get_not_shown_form_fields() {
+		$fields = array();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( ! empty( $this->section_form_fields ) && isset( $_POST['newsman_shown_sections'] ) && is_array( $_POST['newsman_shown_sections'] ) ) {
+			$shown = array();
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			foreach ( wp_unslash( $_POST['newsman_shown_sections'] ) as $value ) {
+				if ( is_scalar( $value ) ) {
+					$shown[] = sanitize_text_field( (string) $value );
+				}
+			}
+			foreach ( $this->section_form_fields as $section => $names ) {
+				if ( ! in_array( (string) $section, $shown, true ) ) {
+					$fields = array_merge( $fields, (array) $names );
+				}
+			}
+		}
+
+		return apply_filters( 'newsman_admin_settings_not_shown_form_fields', array_values( array_unique( $fields ) ), $this );
+	}
+
+	/**
 	 * Initialize form values from POST variable
 	 *
 	 * @return void
@@ -713,7 +771,15 @@ class Settings {
 			'newsman_admin_settings_init_form_values_from_post_before',
 			$this->get_form_fields()
 		);
+
+		$this->not_shown_form_fields = $this->get_not_shown_form_fields();
 		foreach ( $this->get_form_fields() as $name ) {
+			if ( in_array( $name, $this->not_shown_form_fields, true ) ) {
+				// The submitted form did not show this field: keep the stored value.
+				$this->form_values[ $name ] = get_option( $name );
+				continue;
+			}
+
 			$this->form_values[ $name ] = '';
 
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -772,6 +838,9 @@ class Settings {
 		);
 
 		foreach ( $this->get_form_fields() as $name ) {
+			if ( in_array( $name, $this->not_shown_form_fields, true ) ) {
+				continue;
+			}
 			if ( isset( $this->form_values[ $name ] ) ) {
 				if ( is_array( $this->form_values[ $name ] ) ) {
 					update_option(

@@ -56,6 +56,27 @@ class Remarketing extends Settings {
 	);
 
 	/**
+	 * Form fields shown only when their plugin is active, by form section.
+	 *
+	 * @var array
+	 */
+	public $section_form_fields = array(
+		'woocommerce'        => array(
+			'newsman_remarketingsendtelephone',
+			'newsman_remarketingthemecartcompatibility',
+			'newsman_remarketingordersave',
+			'newsman_remarketingcustomerattributes',
+		),
+		'action_scheduler'   => array(
+			'newsman_remarketingexportwordpresssubscribers',
+			'newsman_remarketingexportwoocommercesubscribers',
+		),
+		'product_attributes' => array(
+			'newsman_remarketingproductattributes',
+		),
+	);
+
+	/**
 	 * Customer attributes fetched from order
 	 *
 	 * @var array

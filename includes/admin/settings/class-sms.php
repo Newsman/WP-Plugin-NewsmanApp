@@ -77,6 +77,30 @@ class Sms extends Settings {
 	);
 
 	/**
+	 * Form fields shown only in some cases, by form section: the SMS list dropdown when Use SMS is
+	 * on and NewsMAN returned the SMS lists, the AWB messages when their courier plugin is active.
+	 *
+	 * @var array
+	 */
+	public $section_form_fields = array(
+		'sms_list'   => array(
+			'newsman_smslist',
+		),
+		'cargus'     => array(
+			'newsman_sms_send_cargus_awb',
+			'newsman_sms_cargus_awb_message',
+		),
+		'sameday'    => array(
+			'newsman_sms_send_sameday_awb',
+			'newsman_sms_sameday_awb_message',
+		),
+		'fancourier' => array(
+			'newsman_sms_send_fancourier_awb',
+			'newsman_sms_fancourier_awb_message',
+		),
+	);
+
+	/**
 	 * Placeholders in SMS message
 	 *
 	 * @var array

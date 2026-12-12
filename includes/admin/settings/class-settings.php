@@ -85,6 +85,61 @@ class Settings extends \Newsman\Admin\Settings {
 	);
 
 	/**
+	 * Form fields shown only when their plugin is active, by form section.
+	 *
+	 * @var array
+	 */
+	public $section_form_fields = array(
+		'woocommerce'           => array(
+			'newsman_checkoutnewsletter',
+			'newsman_checkoutnewslettermessage',
+			'newsman_checkoutnewsletterdefault',
+			'newsman_checkoutsms',
+			'newsman_checkout_order_status',
+			'newsman_checkout_order_status_label',
+			'newsman_checkout_order_status_default',
+			'newsman_myaccountnewsletter',
+			'newsman_myaccountnewsletter_menu_label',
+			'newsman_myaccountnewsletter_page_title',
+			'newsman_myaccountnewsletter_checkbox_label',
+		),
+		'elementor'             => array(
+			'newsman_elementor_active',
+		),
+		'elementor_pro'         => array(
+			'newsman_elementor_export_subscribers',
+			'newsman_elementor_export_form_id',
+		),
+		'contact_form_7'        => array(
+			'newsman_contact_form_7_active',
+		),
+		'flamingo'              => array(
+			'newsman_contact_form_7_export_subscribers',
+			'newsman_contact_form_7_export_form_id',
+		),
+		'wpforms'               => array(
+			'newsman_wpforms_active',
+			'newsman_wpforms_export_subscribers',
+			'newsman_wpforms_export_form_id',
+		),
+		'gravity_forms'         => array(
+			'newsman_gravity_forms_active',
+			'newsman_gravity_forms_export_subscribers',
+			'newsman_gravity_forms_export_form_id',
+		),
+		'developer_woocommerce' => array(
+			'newsman_developeractiveuserip',
+			'newsman_developeruserip',
+			'newsman_developerpluginlazypriority',
+		),
+		'action_scheduler'      => array(
+			'newsman_developer_use_action_scheduler',
+			'newsman_developer_use_as_subscribe',
+			'newsman_developer_use_as_unsubscribe',
+		),
+	);
+
+	/**
 	 * Includes the html for the admin page.
 	 *
 	 * @return void

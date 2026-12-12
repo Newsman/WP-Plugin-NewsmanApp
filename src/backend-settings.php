@@ -51,6 +51,7 @@ $form_values = $this->get_form_values();
 				<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin.php?page=NewsmanSettings' ) ); ?>">
 					<input type="hidden" id="_wpnonce" name="_wpnonce" value="<?php echo esc_html( $this->new_nonce ); ?>"/>
 					<input type="hidden" name="<?php echo esc_attr( $this->form_id ); ?>" value="Y" />
+					<?php $this->the_shown_section_input( 'form' ); ?>
 					<?php foreach ( $this->get_backend_messages() as $message ) : ?>
 					<div class="<?php echo ( is_array( $message ) && isset( $message['status'] ) ) ? esc_attr( $message['status'] ) : ''; ?>">
 						<p><strong><?php echo ( is_array( $message ) && isset( $message['message'] ) ) ? esc_attr( $message['message'] ) : ''; ?></strong></p>
@@ -242,6 +243,7 @@ $form_values = $this->get_form_values();
 						</tr>
 					</table>
 					<?php if ( $this->is_woo_commerce_exists() ) : ?>
+						<?php $this->the_shown_section_input( 'woocommerce' ); ?>
 						<h2><?php echo esc_html__( 'Checkout Subscribe to Newsletter and SMS', 'newsman' ); ?></h2>
 						<table class="form-table newsman-table newsman-tbl-fixed">
 							<tr>
@@ -361,6 +363,7 @@ $form_values = $this->get_form_values();
 						</table>
 					<?php endif; ?>
 					<?php if ( $this->is_elementor_exists() ) : ?>
+						<?php $this->the_shown_section_input( 'elementor' ); ?>
 					<h2><?php echo esc_html__( 'Elementor', 'newsman' ); ?></h2>
 					<table class="form-table newsman-table newsman-tbl-fixed">
 						<tr>
@@ -385,6 +388,7 @@ $form_values = $this->get_form_values();
 								<td>
 									<input name="newsman_elementor_export_subscribers" type="checkbox"
 										id="newsman_elementor_export_subscribers" <?php echo $elementor_export_on ? 'checked' : ''; ?>/>
+									<?php $this->the_shown_section_input( 'elementor_pro' ); ?>
 									<p class="description"><?php echo esc_html__( 'When enabled, the Newsman subscriber.list API v1 endpoint pulls subscribers from Elementor Pro form submissions (wp_e_submissions) instead of from WordPress users / WooCommerce orders. Pick the source form below.', 'newsman' ); ?></p>
 								</td>
 							</tr>
@@ -412,6 +416,7 @@ $form_values = $this->get_form_values();
 					</table>
 					<?php endif; ?>
 					<?php if ( $this->is_contact_form_7_exists() ) : ?>
+						<?php $this->the_shown_section_input( 'contact_form_7' ); ?>
 					<h2><?php echo esc_html__( 'Contact Form 7', 'newsman' ); ?></h2>
 					<table class="form-table newsman-table newsman-tbl-fixed">
 						<tr>
@@ -436,6 +441,7 @@ $form_values = $this->get_form_values();
 								<td>
 									<input name="newsman_contact_form_7_export_subscribers" type="checkbox"
 										id="newsman_contact_form_7_export_subscribers" <?php echo $cf7_export_on ? 'checked' : ''; ?>/>
+									<?php $this->the_shown_section_input( 'flamingo' ); ?>
 									<p class="description"><?php echo esc_html__( 'When enabled, the Newsman subscriber.list API v1 endpoint pulls subscribers from Flamingo Inbound Messages of the selected Contact Form 7 form instead of from WordPress users / WooCommerce orders.', 'newsman' ); ?></p>
 								</td>
 							</tr>
@@ -463,6 +469,7 @@ $form_values = $this->get_form_values();
 					</table>
 					<?php endif; ?>
 					<?php if ( $this->is_wpforms_exists() ) : ?>
+						<?php $this->the_shown_section_input( 'wpforms' ); ?>
 					<h2><?php echo esc_html__( 'WPForms', 'newsman' ); ?></h2>
 					<table class="form-table newsman-table newsman-tbl-fixed">
 						<tr>
@@ -521,6 +528,7 @@ $form_values = $this->get_form_values();
 					</table>
 					<?php endif; ?>
 					<?php if ( $this->is_gravity_forms_exists() ) : ?>
+						<?php $this->the_shown_section_input( 'gravity_forms' ); ?>
 					<h2><?php echo esc_html__( 'Gravity Forms', 'newsman' ); ?></h2>
 					<table class="form-table newsman-table newsman-tbl-fixed">
 						<tr>
@@ -651,6 +659,7 @@ $form_values = $this->get_form_values();
 							<td>
 								<input name="newsman_developeractiveuserip" type="checkbox"
 									id="newsman_developeractiveuserip" <?php echo ( ! empty( $form_values['newsman_developeractiveuserip'] ) && 'on' === $form_values['newsman_developeractiveuserip'] ) ? 'checked' : ''; ?>/>
+								<?php $this->the_shown_section_input( 'developer_woocommerce' ); ?>
 								<p class="description<?php echo ( ! empty( $form_values['newsman_developeractiveuserip'] ) ? ' nzm-description-error' : '' ); ?>"><?php echo esc_html__( 'Warning! Please do not use this IP address in production because it is used by API endpoint subscriber.saveSubscribe.', 'newsman' ); ?></p>
 							</td>
 						</tr>
@@ -684,6 +693,7 @@ $form_values = $this->get_form_values();
 								<td>
 									<input name="newsman_developer_use_action_scheduler" type="checkbox"
 										id="newsman_developer_use_action_scheduler" <?php echo ( ! empty( $form_values['newsman_developer_use_action_scheduler'] ) && 'on' === $form_values['newsman_developer_use_action_scheduler'] ) ? 'checked' : ''; ?>/>
+									<?php $this->the_shown_section_input( 'action_scheduler' ); ?>
 									<p class="description"><?php echo esc_html__( 'Use action scheduler plugin for some of NewsMAN API actions.', 'newsman' ); ?></p>
 								</td>
 							</tr>

@@ -88,6 +88,7 @@ $form_values = $this->get_form_values();
 					<input type="hidden" name="newsman_action" value="Y" />
 					<input type="hidden" id="_wpnonce" name="_wpnonce" value="<?php echo esc_html( $this->new_nonce ); ?>"/>
 					<input type="hidden" name="<?php echo esc_attr( $this->form_id ); ?>" value="Y" />
+					<?php $this->the_shown_section_input( 'form' ); ?>
 					<h2>SMS</h2>
 					<?php foreach ( $this->get_backend_messages() as $message ) : ?>
 						<div class="<?php echo ( is_array( $message ) && isset( $message['status'] ) ) ? esc_attr( $message['status'] ) : ''; ?>">
@@ -124,6 +125,7 @@ $form_values = $this->get_form_values();
 							</th>
 							<td colspan="2">
 								<?php if ( 'on' === $form_values['newsman_usesms'] && ! empty( $this->available_smslists ) ) { ?>
+									<?php $this->the_shown_section_input( 'sms_list' ); ?>
 									<select class="nzm-small-select" name="newsman_smslist" id="">
 										<option value="0"><?php echo esc_html__( '-- select list --', 'newsman' ); ?></option>
 											<?php
@@ -274,6 +276,7 @@ $form_values = $this->get_form_values();
 								</th>
 								<td>
 									<input name="newsman_sms_send_cargus_awb" type="checkbox" id="newsman_sms_send_cargus_awb" <?php echo ( 'on' === $form_values['newsman_sms_send_cargus_awb'] ) ? 'checked' : ''; ?>/>
+									<?php $this->the_shown_section_input( 'cargus' ); ?>
 									<p class="description"><?php echo esc_html__( 'Send SMS with Cargus AWB number. Adds an action in admin order view Order Actions to send the SMS message. The link will be displayed after the order has in it a Cargus AWB.', 'newsman' ); ?></p>
 								</td>
 							</tr>
@@ -301,6 +304,7 @@ $form_values = $this->get_form_values();
 								</th>
 								<td>
 									<input name="newsman_sms_send_sameday_awb" type="checkbox" id="newsman_sms_send_sameday_awb" <?php echo ( 'on' === $form_values['newsman_sms_send_sameday_awb'] ) ? 'checked' : ''; ?>/>
+									<?php $this->the_shown_section_input( 'sameday' ); ?>
 									<p class="description"><?php echo esc_html__( 'Send SMS with SamedayCourier AWB number. Adds an action in admin order view Order Actions to send the SMS message. The link will be displayed after the order has in it a SamedayCourier AWB.', 'newsman' ); ?></p>
 								</td>
 							</tr>
@@ -328,6 +332,7 @@ $form_values = $this->get_form_values();
 								</th>
 								<td>
 									<input name="newsman_sms_send_fancourier_awb" type="checkbox" id="newsman_sms_send_fancourier_awb" <?php echo ( 'on' === $form_values['newsman_sms_send_fancourier_awb'] ) ? 'checked' : ''; ?>/>
+									<?php $this->the_shown_section_input( 'fancourier' ); ?>
 									<p class="description"><?php echo esc_html__( 'Send SMS with FAN Courier AWB number. Adds an action in admin order view Order Actions to send the SMS message. The link will be displayed after the order has in it a FAN Courier AWB.', 'newsman' ); ?></p>
 								</td>
 							</tr>
