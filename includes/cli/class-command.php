@@ -312,7 +312,8 @@ class Command {
 	 *
 	 * [--batch-size=<number>]
 	 * : Rows sent to NewsMAN in one request. Default: 1000 for subscribers (at
-	 * most 9000), 200 for orders (at most 500).
+	 * most 9000), 1000 for orders (at most 1000). Orders keep the NewsMAN rate
+	 * limit of remarketing.saveOrders: the command waits when it is reached.
 	 *
 	 * [--dry-run]
 	 * : Show how many rows would be sent, without sending them.
@@ -366,7 +367,8 @@ class Command {
 
 		$class      = self::SEND_TYPES[ $type ];
 		$max_batch  = $class::BATCH_SIZE;
-		$batch_size = isset( $assoc_args['batch-size'] ) ? (string) $assoc_args['batch-size'] : (string) $class::DEFAULT_PAGE_SIZE;
+		$default    = defined( $class . '::CLI_PAGE_SIZE' ) ? constant( $class . '::CLI_PAGE_SIZE' ) : $class::DEFAULT_PAGE_SIZE;
+		$batch_size = isset( $assoc_args['batch-size'] ) ? (string) $assoc_args['batch-size'] : (string) $default;
 		if ( ! $this->is_whole_number( $batch_size ) || (int) $batch_size < 1 || (int) $batch_size > $max_batch ) {
 			/* translators: %d: Largest batch size */
 			$this->error( sprintf( __( 'Use a --batch-size from 1 to %d.', 'newsman' ), $max_batch ) );
@@ -375,10 +377,14 @@ class Command {
 		$batch_size = (int) $batch_size;
 
 		$retriever = $this->create_send_retriever( $type );
-		$total     = (int) ( 'orders' === $type ?
+		if ( method_exists( $retriever, 'set_rate_limit_mode' ) ) {
+			// A terminal command may wait for the rate limit; nothing waits during a page request.
+			$retriever->set_rate_limit_mode( SendOrders::RATE_LIMIT_MODE_WAIT );
+		}
+		$total   = (int) ( 'orders' === $type ?
 			$retriever->get_count_orders( $blog_id, '' === $since ? null : $since ) :
 			$retriever->get_count_subscribers( $blog_id, '' === $since ? null : $since ) );
-		$list_id   = (string) $config->get_list_id( $blog_id );
+		$list_id = (string) $config->get_list_id( $blog_id );
 
 		$this->log( $this->get_site_line() );
 

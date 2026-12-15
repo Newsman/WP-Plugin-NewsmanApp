@@ -867,10 +867,10 @@ class CliCommandTest extends NewsmanTestCase {
 
 		$message = $this->error_of(
 			function () use ( $command ) {
-				$command->send( array( 'orders' ), array( 'batch-size' => '501' ) );
+				$command->send( array( 'orders' ), array( 'batch-size' => '1001' ) );
 			}
 		);
-		$this->assertSame( 'Use a --batch-size from 1 to 500.', $message );
+		$this->assertSame( 'Use a --batch-size from 1 to 1000.', $message );
 	}
 
 	/**

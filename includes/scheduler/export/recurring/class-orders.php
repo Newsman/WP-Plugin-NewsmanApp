@@ -105,8 +105,10 @@ class Orders extends AbstractScheduler {
 		}
 
 		try {
-			$exporter     = new \Newsman\Export\Retriever\SendOrders();
-			$limit        = $data['limit'];
+			$exporter = new \Newsman\Export\Retriever\SendOrders();
+			// The limit stored in the recurring action (200) is kept so the action is not created twice;
+			// the jobs use the size of a scheduled job.
+			$limit        = $exporter->get_scheduled_page_size();
 			$date_created = $data['date_created'];
 			$count        = $exporter->get_count_orders( $blog_id, $date_created );
 			if ( 0 >= $count ) {
@@ -116,8 +118,10 @@ class Orders extends AbstractScheduler {
 
 			$export_scheduler = new \Newsman\Scheduler\Export\Orders();
 			$steps            = ceil( $count / $limit );
+			$spacing          = $exporter->get_schedule_spacing();
+			$now              = time();
 			for ( $i = 0; $i < $steps; $i++ ) {
-				$export_scheduler->schedule( $i * $limit, $limit, $blog_id, $date_created, $count );
+				$export_scheduler->schedule( $i * $limit, $limit, $blog_id, $date_created, $count, $now + $i * $spacing );
 			}
 
 			return true;

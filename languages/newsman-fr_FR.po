@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NewsmanApp for WordPress 3.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/newsmanapp\n"
-"POT-Creation-Date: 2026-11-13T19:30:11+00:00\n"
+"POT-Creation-Date: 2026-12-15T06:18:26+00:00\n"
 "PO-Revision-Date: 2026-03-28T12:00:00+00:00\n"
 "Last-Translator: NewsMAN <contact@newsman.com>\n"
 "Language-Team: NewsMAN <contact@newsman.com>\n"
@@ -73,7 +73,7 @@ msgid "All subscribers were scheduled for export."
 msgstr "Tous les abonnés ont été programmés pour l'export."
 
 #: includes/admin/action/order/sms/awb/class-cargus.php:93
-#: src/backend-sms.php:269
+#: src/backend-sms.php:271
 msgid "Send SMS with Cargus AWB"
 msgstr "Envoyer un SMS avec Cargus AWB"
 
@@ -86,19 +86,19 @@ msgid "SMS with AWB (%1$s) sent to %2$s"
 msgstr "SMS avec AWB (%1$s) envoyé à %2$s"
 
 #: includes/admin/action/order/sms/awb/class-fancourier.php:93
-#: src/backend-sms.php:323
+#: src/backend-sms.php:327
 msgid "Send SMS with FAN Courier AWB"
 msgstr "Envoyer un SMS avec FAN Courier AWB"
 
 #: includes/admin/action/order/sms/awb/class-sameday.php:93
-#: src/backend-sms.php:296
+#: src/backend-sms.php:299
 msgid "Send SMS with SamedayCourier AWB"
 msgstr "Envoyer un SMS avec SamedayCourier AWB"
 
 #: includes/admin/settings/class-oauth.php:99
-#: includes/admin/settings/class-remarketing.php:90
-#: includes/admin/settings/class-settings.php:103
-#: includes/admin/settings/class-sms.php:153
+#: includes/admin/settings/class-remarketing.php:111
+#: includes/admin/settings/class-settings.php:158
+#: includes/admin/settings/class-sms.php:177
 #: includes/admin/settings/class-sync.php:105
 msgid "Unauthorized user"
 msgstr "Utilisateur non autorisé"
@@ -134,42 +134,42 @@ msgstr "La configuration de l'intégration a été effectuée avec succès."
 msgid "Remarketing JavaScript was updated successfully."
 msgstr "Le JavaScript de remarketing a été mis à jour avec succès."
 
-#: includes/admin/settings/class-remarketing.php:110
-#: includes/admin/settings/class-settings.php:168
+#: includes/admin/settings/class-remarketing.php:131
+#: includes/admin/settings/class-settings.php:223
 #: includes/admin/settings/class-sync.php:196
 msgid "Options saved."
 msgstr "Options enregistrées."
 
-#: includes/admin/settings/class-remarketing.php:114
-#: includes/admin/settings/class-remarketing.php:127
+#: includes/admin/settings/class-remarketing.php:135
+#: includes/admin/settings/class-remarketing.php:148
 msgid "Invalid Credentials. Please configure them in Settings tab."
 msgstr ""
 "Identifiants invalides. Veuillez les configurer dans l'onglet Paramètres."
 
-#: includes/admin/settings/class-settings.php:172
-#: includes/admin/settings/class-settings.php:186
+#: includes/admin/settings/class-settings.php:227
+#: includes/admin/settings/class-settings.php:241
 #: includes/admin/settings/class-sync.php:200
 msgid "Invalid Credentials"
 msgstr "Identifiants invalides"
 
-#: includes/admin/settings/class-settings.php:207 src/backend-settings.php:364
+#: includes/admin/settings/class-settings.php:262 src/backend-settings.php:367
 msgid "Elementor"
 msgstr "Elementor"
 
-#: includes/admin/settings/class-settings.php:211 src/backend-settings.php:415
+#: includes/admin/settings/class-settings.php:266 src/backend-settings.php:420
 msgid "Contact Form 7"
 msgstr "Contact Form 7"
 
-#: includes/admin/settings/class-settings.php:215 src/backend-settings.php:466
+#: includes/admin/settings/class-settings.php:270 src/backend-settings.php:473
 msgid "WPForms"
 msgstr "WPForms"
 
-#: includes/admin/settings/class-settings.php:219 src/backend-settings.php:524
+#: includes/admin/settings/class-settings.php:274 src/backend-settings.php:532
 msgid "Gravity Forms"
 msgstr "Gravity Forms"
 
 #. translators: %s: comma-separated list of integration names (e.g. "Elementor, Contact Form 7").
-#: includes/admin/settings/class-settings.php:230
+#: includes/admin/settings/class-settings.php:285
 #, php-format
 msgid ""
 "More than one \"Export Subscribers from Form Submissions\" is enabled (%s). "
@@ -182,63 +182,63 @@ msgstr ""
 "Contact Form 7 - WPForms - Gravity Forms) sera utilisée par subscriber."
 "list ; les autres sont ignorées. Désactivez-les toutes sauf une."
 
-#: includes/admin/settings/class-settings.php:270
-#: includes/admin/settings/class-settings.php:344
-#: includes/admin/settings/class-settings.php:416
-#: includes/admin/settings/class-settings.php:495
+#: includes/admin/settings/class-settings.php:325
+#: includes/admin/settings/class-settings.php:399
+#: includes/admin/settings/class-settings.php:471
+#: includes/admin/settings/class-settings.php:550
 msgid "Trash"
 msgstr "Corbeille"
 
 #. translators: %d: CF7 form post id.
 #. translators: %d: WPForms form post id.
 #. translators: %d: Gravity Forms form id.
-#: includes/admin/settings/class-settings.php:285
-#: includes/admin/settings/class-settings.php:438
-#: includes/admin/settings/class-settings.php:512
+#: includes/admin/settings/class-settings.php:340
+#: includes/admin/settings/class-settings.php:493
+#: includes/admin/settings/class-settings.php:567
 #, php-format
 msgid "Form #%d"
 msgstr "Formulaire n° %d"
 
-#: includes/admin/settings/class-settings.php:561
+#: includes/admin/settings/class-settings.php:616
 msgid "Untitled form"
 msgstr "Formulaire sans titre"
 
-#: includes/admin/settings/class-sms.php:175
-#: includes/admin/settings/class-sms.php:179
-#: includes/admin/settings/class-sms.php:198
-#: includes/admin/settings/class-sms.php:202
+#: includes/admin/settings/class-sms.php:199
+#: includes/admin/settings/class-sms.php:203
+#: includes/admin/settings/class-sms.php:222
+#: includes/admin/settings/class-sms.php:226
 msgid "Invalid credentials."
 msgstr "Identifiants invalides."
 
-#: includes/admin/settings/class-sms.php:181
-#: includes/admin/settings/class-sms.php:204
+#: includes/admin/settings/class-sms.php:205
+#: includes/admin/settings/class-sms.php:228
 msgid "No SMS list found."
 msgstr "Aucune liste SMS trouvée."
 
-#: includes/admin/settings/class-sms.php:188
+#: includes/admin/settings/class-sms.php:212
 msgid "An error has occurred."
 msgstr "Une erreur s'est produite."
 
-#: includes/admin/settings/class-sms.php:209
+#: includes/admin/settings/class-sms.php:233
 msgid "Invalid Credentials or no SMS list present"
 msgstr "Identifiants invalides ou aucune liste SMS présente"
 
-#: includes/admin/settings/class-sms.php:248
-#: includes/admin/settings/class-sms.php:268
+#: includes/admin/settings/class-sms.php:272
+#: includes/admin/settings/class-sms.php:292
 msgid "The SMS was not sent. "
 msgstr "Le SMS n'a pas été envoyé. "
 
-#: includes/admin/settings/class-sms.php:250
+#: includes/admin/settings/class-sms.php:274
 msgid "Test SMS was sent."
 msgstr "Le SMS de test a été envoyé."
 
-#: includes/admin/settings/class-sms.php:255
+#: includes/admin/settings/class-sms.php:279
 msgid "The SMS was not sent. Please select or keep the configured SMS list."
 msgstr ""
 "Le SMS n'a pas été envoyé. Veuillez sélectionner ou garder la liste SMS "
 "configurée."
 
-#: includes/admin/settings/class-sms.php:260
+#: includes/admin/settings/class-sms.php:284
 msgid ""
 "The SMS was not sent. Please fill the test phone number and the test message."
 msgstr ""
@@ -350,7 +350,7 @@ msgid "Sync"
 msgstr "Synchronisation"
 
 #: includes/class-admin.php:211 includes/class-admin.php:212
-#: includes/cli/class-command.php:679 includes/health/class-sitehealth.php:279
+#: includes/cli/class-command.php:685 includes/health/class-sitehealth.php:279
 #: src/backend-remarketing.php:41 src/backend-settings.php:41
 #: src/backend-sms.php:75 src/backend-sync.php:41 src/backend.php:26
 #: src/backend.php:47
@@ -508,45 +508,45 @@ msgid "The %s export needs WooCommerce."
 msgstr "L'export %s nécessite WooCommerce."
 
 #. translators: 1: Send type, 2: List of send types
-#: includes/cli/class-command.php:341
+#: includes/cli/class-command.php:342
 #, php-format
 msgid "Unknown type %1$s. Types: %2$s."
 msgstr "Type inconnu %1$s. Types : %2$s."
 
 #. translators: %s: Send type
-#: includes/cli/class-command.php:357
+#: includes/cli/class-command.php:358
 #, php-format
 msgid "Sending %s needs WooCommerce."
 msgstr "L'envoi de %s nécessite WooCommerce."
 
-#: includes/cli/class-command.php:363
+#: includes/cli/class-command.php:364
 msgid "Use the YYYY-MM-DD format for --since, for example 2026-01-31."
 msgstr "Utilisez le format YYYY-MM-DD pour --since, par exemple 2026-01-31."
 
 #. translators: %d: Largest batch size
-#: includes/cli/class-command.php:372
+#: includes/cli/class-command.php:374
 #, php-format
 msgid "Use a --batch-size from 1 to %d."
 msgstr "Utilisez une valeur --batch-size de 1 à %d."
 
 #. translators: 1: Number of rows, 2: What is sent, for example orders, 3: NewsMAN list ID
-#: includes/cli/class-command.php:394
+#: includes/cli/class-command.php:400
 #, php-format
 msgid "Dry run: %1$d %2$s would be sent to the NewsMAN list %3$s."
 msgstr "Simulation : %1$d %2$s à envoyer à la liste NewsMAN %3$s."
 
 #. translators: 1: Number of rows, 2: What is sent, for example orders, 3: NewsMAN list ID
-#: includes/cli/class-command.php:406
+#: includes/cli/class-command.php:412
 #, php-format
 msgid "Send %1$d %2$s to the NewsMAN list %3$s?"
 msgstr "Envoyer %1$d %2$s à la liste NewsMAN %3$s ?"
 
-#: includes/cli/class-command.php:417
+#: includes/cli/class-command.php:423
 msgid "Sending to NewsMAN"
 msgstr "Envoi à NewsMAN"
 
 #. translators: 1: Number of rows sent, 2: Number of rows read, 3: What is sent, for example orders
-#: includes/cli/class-command.php:448
+#: includes/cli/class-command.php:454
 #, php-format
 msgid ""
 "Sent %1$d of %2$d %3$s to NewsMAN. Some batches failed, the NewsMAN log has "
@@ -556,90 +556,90 @@ msgstr ""
 "sont dans le journal NewsMAN."
 
 #. translators: 1: Number of rows sent, 2: What is sent, for example orders
-#: includes/cli/class-command.php:458
+#: includes/cli/class-command.php:464
 #, php-format
 msgid "Sent %1$d %2$s to NewsMAN."
 msgstr "Envoyé à NewsMAN : %1$d %2$s."
 
 #. translators: 1: Email, 2: Error message
-#: includes/cli/class-command.php:557
+#: includes/cli/class-command.php:563
 #, php-format
 msgid "NewsMAN could not subscribe %1$s: %2$s"
 msgstr "NewsMAN n'a pas pu abonner %1$s : %2$s"
 
 #. translators: 1: Email, 2: Error message
-#: includes/cli/class-command.php:628
+#: includes/cli/class-command.php:634
 #, php-format
 msgid "NewsMAN could not unsubscribe %1$s: %2$s"
 msgstr "NewsMAN n'a pas pu désabonner %1$s : %2$s"
 
 #. translators: %s: Email
-#: includes/cli/class-command.php:634
+#: includes/cli/class-command.php:640
 #, php-format
 msgid "NewsMAN will send %s an email to confirm the unsubscribe."
 msgstr "NewsMAN enverra à %s un e-mail pour confirmer le désabonnement."
 
 #. translators: 1: Email, 2: NewsMAN list ID
-#: includes/cli/class-command.php:639
+#: includes/cli/class-command.php:645
 #, php-format
 msgid "%1$s is unsubscribed from the NewsMAN list %2$s."
 msgstr "%1$s est désabonné de la liste NewsMAN %2$s."
 
-#: includes/cli/class-command.php:665
+#: includes/cli/class-command.php:671
 msgid "The cached NewsMAN lists, segments and SMS lists were cleared."
 msgstr "Les listes NewsMAN, segments et listes SMS en cache ont été vidés."
 
-#: includes/cli/class-command.php:676 src/backend.php:23
+#: includes/cli/class-command.php:682 src/backend.php:23
 msgid "API credentials"
 msgstr "Identifiants API"
 
-#: includes/cli/class-command.php:677 src/backend.php:24
+#: includes/cli/class-command.php:683 src/backend.php:24
 msgid "Email list"
 msgstr "Liste e-mail"
 
-#: includes/cli/class-command.php:678 includes/health/class-sitehealth.php:272
-#: src/backend-settings.php:107 src/backend.php:25
+#: includes/cli/class-command.php:684 includes/health/class-sitehealth.php:272
+#: src/backend-settings.php:108 src/backend.php:25
 msgid "Allow API access"
 msgstr "Autoriser l'accès API"
 
-#: includes/cli/class-command.php:680 src/backend.php:27
+#: includes/cli/class-command.php:686 src/backend.php:27
 msgid "Action Scheduler"
 msgstr "Action Scheduler"
 
-#: includes/cli/class-command.php:681 includes/health/class-sitehealth.php:291
+#: includes/cli/class-command.php:687 includes/health/class-sitehealth.php:291
 #: src/backend.php:28
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #. translators: 1: Site URL, 2: WordPress blog ID
-#: includes/cli/class-command.php:692
+#: includes/cli/class-command.php:698
 #, php-format
 msgid "Site: %1$s (blog ID %2$d)"
 msgstr "Site : %1$s (ID de blog %2$d)"
 
 #. translators: %s: Argument name
-#: includes/cli/class-command.php:732
+#: includes/cli/class-command.php:738
 #, php-format
 msgid "Use a whole number for --%s."
 msgstr "Utilisez un nombre entier pour --%s."
 
-#: includes/cli/class-command.php:736
+#: includes/cli/class-command.php:742
 msgid "Use a --limit of at least 1."
 msgstr "Utilisez une valeur --limit d'au moins 1."
 
 #. translators: 1: Export type, 2: Unknown filters, 3: Known filters
-#: includes/cli/class-command.php:779
+#: includes/cli/class-command.php:785
 #, php-format
 msgid "Unknown filter for the %1$s export: %2$s. Filters: %3$s."
 msgstr "Filtre inconnu pour l'export %1$s : %2$s. Filtres : %3$s."
 
 #. translators: 1: Export type, 2: Unknown sort field, 3: Known sort fields
-#: includes/cli/class-command.php:791
+#: includes/cli/class-command.php:797
 #, php-format
 msgid "Unknown sort field for the %1$s export: %2$s. Sort fields: %3$s."
 msgstr "Champ de tri inconnu pour l'export %1$s : %2$s. Champs de tri : %3$s."
 
-#: includes/cli/class-command.php:851
+#: includes/cli/class-command.php:857
 msgid ""
 "The plugin is not connected to NewsMAN. Connect it with NewsMAN OAuth or "
 "save the API key and User ID in Settings."
@@ -647,24 +647,24 @@ msgstr ""
 "L'extension n'est pas connectée à NewsMAN. Connectez-la avec NewsMAN OAuth "
 "ou enregistrez la clé API et le User ID dans les Paramètres."
 
-#: includes/cli/class-command.php:854
+#: includes/cli/class-command.php:860
 msgid "No NewsMAN list is chosen. Choose one on the Sync page of the plugin."
 msgstr ""
 "Aucune liste NewsMAN n'est choisie. Choisissez-en une sur la page "
 "Synchronisation de l'extension."
 
 #. translators: %s: Email
-#: includes/cli/class-command.php:871
+#: includes/cli/class-command.php:877
 #, php-format
 msgid "%s is not a valid email address."
 msgstr "%s n'est pas une adresse e-mail valide."
 
-#: includes/cli/class-command.php:874
+#: includes/cli/class-command.php:880
 msgid "Use either --single-optin or --double-optin, not both."
 msgstr "Utilisez soit --single-optin, soit --double-optin, pas les deux."
 
 #. translators: %s: Email
-#: includes/cli/class-command.php:909
+#: includes/cli/class-command.php:915
 #, php-format
 msgid ""
 "NewsMAN will send a confirmation email to %s. The email is subscribed after "
@@ -674,44 +674,44 @@ msgstr ""
 "confirmation."
 
 #. translators: 1: Email, 2: NewsMAN list ID
-#: includes/cli/class-command.php:913
+#: includes/cli/class-command.php:919
 #, php-format
 msgid "%1$s is subscribed to the NewsMAN list %2$s."
 msgstr "%1$s est abonné à la liste NewsMAN %2$s."
 
 #. translators: 1: Email, 2: NewsMAN list ID
-#: includes/cli/class-command.php:916
+#: includes/cli/class-command.php:922
 #, php-format
 msgid "%1$s was already subscribed to the NewsMAN list %2$s."
 msgstr "%1$s était déjà abonné à la liste NewsMAN %2$s."
 
-#: includes/cli/class-command.php:929
+#: includes/cli/class-command.php:935
 msgid "WordPress subscriber"
 msgid_plural "WordPress subscribers"
 msgstr[0] "abonné WordPress"
 msgstr[1] "abonnés WordPress"
 
-#: includes/cli/class-command.php:931
+#: includes/cli/class-command.php:937
 msgid "WooCommerce subscriber"
 msgid_plural "WooCommerce subscribers"
 msgstr[0] "abonné WooCommerce"
 msgstr[1] "abonnés WooCommerce"
 
-#: includes/cli/class-command.php:933
+#: includes/cli/class-command.php:939
 msgid "order"
 msgid_plural "orders"
 msgstr[0] "commande"
 msgstr[1] "commandes"
 
-#: includes/cli/class-command.php:947
+#: includes/cli/class-command.php:953
 msgid "No WordPress subscribers to send."
 msgstr "Aucun abonné WordPress à envoyer."
 
-#: includes/cli/class-command.php:949
+#: includes/cli/class-command.php:955
 msgid "No WooCommerce subscribers to send."
 msgstr "Aucun abonné WooCommerce à envoyer."
 
-#: includes/cli/class-command.php:951
+#: includes/cli/class-command.php:957
 msgid "No orders to send."
 msgstr "Aucune commande à envoyer."
 
@@ -1379,34 +1379,69 @@ msgid "refresh.remarketing: updated newsman_scriptjs, blog %1$d"
 msgstr "refresh.remarketing : newsman_scriptjs mis à jour, blog %1$d"
 
 #. translators: 1: Order ID, 2: WordPress blog ID
-#: includes/export/retriever/class-sendorders.php:81
+#: includes/export/retriever/class-sendorders.php:147
 #, php-format
 msgid "Send order %1$d, store ID %2$s"
 msgstr "Envoi de la commande %1$d, ID magasin %2$s"
 
 #. translators: 1: Order ID, 2: WordPress blog ID
-#: includes/export/retriever/class-sendorders.php:98
+#: includes/export/retriever/class-sendorders.php:164
 #, php-format
 msgid "Sent order %1$d, store ID %2$s"
 msgstr "Commande %1$d envoyée, ID magasin %2$s"
 
 #. translators: 1: Batch start, 2: Batch end, 3: WP blog ID, 4: Date created
-#: includes/export/retriever/class-sendorders.php:117
+#: includes/export/retriever/class-sendorders.php:184
 #, php-format
 msgid "Send orders %1$d, %2$d, blog ID %3$s, date %4$s"
 msgstr "Envoi des commandes %1$d, %2$d, blog ID %3$s, date %4$s"
 
 #. translators: 1: Batch start, 2: Batch end, 3: WP blog ID, 4: Date created
-#: includes/export/retriever/class-sendorders.php:170
+#: includes/export/retriever/class-sendorders.php:276
 #, php-format
 msgid "Sent orders %1$d, %2$d, blog ID %3$s, Date %4$s"
 msgstr "Commandes envoyées %1$d, %2$d, blog ID %3$s, Date %4$s"
 
 #. translators: 1: Sent orders count, 2: Total orders count
-#: includes/export/retriever/class-sendorders.php:190
+#: includes/export/retriever/class-sendorders.php:300
 #, php-format
 msgid "Sent to NewsMAN %1$d orders out of a total of %2$d."
 msgstr "Envoyé à NewsMAN %1$d commandes sur un total de %2$d."
+
+#: includes/export/retriever/class-sendorders.php:305
+msgid ""
+"The rate limit of NewsMAN was reached: the remaining orders are sent later "
+"in the background."
+msgstr ""
+"La limite d'appels de NewsMAN a été atteinte : les autres commandes sont "
+"envoyées plus tard, en arrière-plan."
+
+#. translators: 1: Number of orders, 2: Seconds
+#: includes/export/retriever/class-sendorders.php:628
+#, php-format
+msgid ""
+"Rate limit of remarketing.saveOrders reached: %1$d orders and the ones after "
+"them are scheduled in %2$d seconds"
+msgstr ""
+"Limite d'appels de remarketing.saveOrders atteinte : %1$d commandes et les "
+"suivantes sont planifiées dans %2$d secondes"
+
+#. translators: %d: Seconds
+#: includes/export/retriever/class-sendorders.php:644
+#, php-format
+msgid "Rate limit of remarketing.saveOrders reached: waiting %d seconds"
+msgstr ""
+"Limite d'appels de remarketing.saveOrders atteinte : attente de %d secondes"
+
+#. translators: %d: Number of orders
+#: includes/export/retriever/class-sendorders.php:697
+#, php-format
+msgid ""
+"remarketing.saveOrders was refused by the rate limit of NewsMAN too many "
+"times: %d orders were not sent"
+msgstr ""
+"remarketing.saveOrders a été refusé trop de fois par la limite d'appels de "
+"NewsMAN : %d commandes n'ont pas été envoyées"
 
 #. translators: 1: Email 2: Blog ID
 #: includes/export/retriever/class-subscribersubscribe.php:73
@@ -1537,7 +1572,7 @@ msgstr "Prénom"
 msgid "Last name"
 msgstr "Nom"
 
-#: includes/form/block/class-subscribeform.php:215 src/backend-sms.php:373
+#: includes/form/block/class-subscribeform.php:215 src/backend-sms.php:378
 msgid "Phone"
 msgstr "Téléphone"
 
@@ -1721,8 +1756,8 @@ msgstr ""
 msgid "Connect with NewsMAN"
 msgstr "Se connecter avec NewsMAN"
 
-#: includes/health/class-checks.php:177 src/backend-settings.php:85
-#: src/backend-sms.php:106
+#: includes/health/class-checks.php:177 src/backend-settings.php:86
+#: src/backend-sms.php:107
 msgid "Invalid"
 msgstr "Invalide"
 
@@ -1740,8 +1775,8 @@ msgstr ""
 msgid "Open Settings"
 msgstr "Ouvrir les Paramètres"
 
-#: includes/health/class-checks.php:186 src/backend-settings.php:85
-#: src/backend-sms.php:106
+#: includes/health/class-checks.php:186 src/backend-settings.php:86
+#: src/backend-sms.php:107
 msgid "Valid"
 msgstr "Valide"
 
@@ -2041,7 +2076,7 @@ msgstr "Non défini"
 msgid "Action Scheduler available"
 msgstr "Action Scheduler disponible"
 
-#: includes/health/class-sitehealth.php:305 src/backend-settings.php:682
+#: includes/health/class-sitehealth.php:305 src/backend-settings.php:691
 msgid "Use Action Scheduler"
 msgstr "Utiliser Action Scheduler"
 
@@ -2616,7 +2651,7 @@ msgstr "Newsman : le formulaire WPForms n'a pas de champ e-mail configuré."
 msgid "Newsman: WPForms email field is empty."
 msgstr "Newsman : le champ e-mail du formulaire WPForms est vide."
 
-#: src/backend-oauth.php:50 src/backend-settings.php:98 src/backend.php:74
+#: src/backend-oauth.php:50 src/backend-settings.php:99 src/backend.php:74
 msgid "Site "
 msgstr "Site "
 
@@ -2664,7 +2699,7 @@ msgstr "Annuler"
 msgid "Select list:"
 msgstr "Sélectionner une liste :"
 
-#: src/backend-oauth.php:109 src/backend-sms.php:128 src/backend-sync.php:69
+#: src/backend-oauth.php:109 src/backend-sms.php:130 src/backend-sync.php:69
 #: src/backend-sync.php:110
 msgid "-- select list --"
 msgstr "-- sélectionner une liste --"
@@ -2673,36 +2708,36 @@ msgstr "-- sélectionner une liste --"
 msgid "Save"
 msgstr "Enregistrer"
 
-#: src/backend-remarketing.php:63
+#: src/backend-remarketing.php:64
 msgid "Invalid credentials!"
 msgstr "Identifiants invalides !"
 
-#: src/backend-remarketing.php:68 src/backend-settings.php:320
-#: src/backend-sms.php:273 src/backend-sms.php:300 src/backend-sms.php:327
+#: src/backend-remarketing.php:69 src/backend-settings.php:322
+#: src/backend-sms.php:275 src/backend-sms.php:303 src/backend-sms.php:331
 msgid "Enable"
 msgstr "Activer"
 
-#: src/backend-remarketing.php:77
+#: src/backend-remarketing.php:78
 msgid "REMARKETING ID"
 msgstr "ID REMARKETING"
 
-#: src/backend-remarketing.php:81
+#: src/backend-remarketing.php:82
 msgid "Your NewsMAN Remarketing ID"
 msgstr "Votre ID de remarketing NewsMAN"
 
-#: src/backend-remarketing.php:86
+#: src/backend-remarketing.php:87
 msgid "Anonymize IP"
 msgstr "Anonymiser l'IP"
 
-#: src/backend-remarketing.php:91
+#: src/backend-remarketing.php:92
 msgid "Anonymize User IP Address"
 msgstr "Anonymiser l'adresse IP de l'utilisateur"
 
-#: src/backend-remarketing.php:97
+#: src/backend-remarketing.php:98
 msgid "Send telephone numbers"
 msgstr "Envoyer les numéros de téléphone"
 
-#: src/backend-remarketing.php:102
+#: src/backend-remarketing.php:104
 msgid ""
 "Send subscribers (e-mail lists) telephone numbers and telephone numbers of "
 "customers that made orders."
@@ -2710,11 +2745,11 @@ msgstr ""
 "Envoyer les numéros de téléphone des abonnés (listes e-mail) et les numéros "
 "de téléphone des clients ayant passé des commandes."
 
-#: src/backend-remarketing.php:107
+#: src/backend-remarketing.php:109
 msgid "Theme Cart Compatibility"
 msgstr "Compatibilité du panier avec le thème"
 
-#: src/backend-remarketing.php:112
+#: src/backend-remarketing.php:114
 msgid ""
 "Enable for the most reliable detection of cart changes on any theme "
 "(background polling plus AJAX/fetch interception against the Newsman cart "
@@ -2734,7 +2769,7 @@ msgstr ""
 "Remarketing newsman.app pour vérifier que les événements du panier sont "
 "détectés sur votre thème."
 
-#: src/backend-remarketing.php:112
+#: src/backend-remarketing.php:114
 msgid ""
 "When disabled, classic theme cart changes (AJAX add to cart buttons, mini "
 "cart remove, cart page updates and add to cart forms) are also detected, "
@@ -2746,11 +2781,11 @@ msgstr ""
 "au panier), avec une seule requête vers le point de terminaison du panier "
 "Newsman par modification."
 
-#: src/backend-remarketing.php:118
+#: src/backend-remarketing.php:120
 msgid "Export WordPress Subscribers"
 msgstr "Exporter les abonnés WordPress"
 
-#: src/backend-remarketing.php:123
+#: src/backend-remarketing.php:126
 msgid ""
 "Optional. Include WordPress users with the subscriber role when syncing "
 "subscribers."
@@ -2758,22 +2793,22 @@ msgstr ""
 "Optionnel. Inclure les utilisateurs WordPress avec le rôle abonné lors de la "
 "synchronisation des abonnés."
 
-#: src/backend-remarketing.php:128
+#: src/backend-remarketing.php:131
 msgid "Export WooCommerce Buyers as Subscribers"
 msgstr "Exporter les acheteurs WooCommerce en tant qu'abonnés"
 
-#: src/backend-remarketing.php:133
+#: src/backend-remarketing.php:136
 msgid ""
 "Optional. Include buyers from completed orders when syncing subscribers."
 msgstr ""
 "Optionnel. Inclure les acheteurs des commandes terminées lors de la "
 "synchronisation des abonnés."
 
-#: src/backend-remarketing.php:139
+#: src/backend-remarketing.php:142
 msgid "Export Orders on Status Change"
 msgstr "Exporter les commandes lors du changement de statut"
 
-#: src/backend-remarketing.php:158
+#: src/backend-remarketing.php:161
 msgid ""
 "Select order statuses. On each selected order status change, the order "
 "details will be sent to NewsMAN."
@@ -2781,21 +2816,21 @@ msgstr ""
 "Sélectionnez les statuts de commande. À chaque changement de statut de "
 "commande sélectionné, les détails de la commande seront envoyés à NewsMAN."
 
-#: src/backend-remarketing.php:164
+#: src/backend-remarketing.php:167
 msgid "Export Additional Product Attributes"
 msgstr "Exporter des attributs de produit supplémentaires"
 
-#: src/backend-remarketing.php:184
+#: src/backend-remarketing.php:188
 msgid "Select multiple product attributes to include in your product feed."
 msgstr ""
 "Sélectionnez plusieurs attributs de produit à inclure dans votre flux de "
 "produits."
 
-#: src/backend-remarketing.php:190
+#: src/backend-remarketing.php:194
 msgid "Customer Attributes"
 msgstr "Attributs client"
 
-#: src/backend-remarketing.php:206
+#: src/backend-remarketing.php:210
 msgid ""
 "Select which customer attributes (from orders) to include in your "
 "remarketing data."
@@ -2803,44 +2838,44 @@ msgstr ""
 "Sélectionnez les attributs client (des commandes) à inclure dans vos données "
 "de remarketing."
 
-#: src/backend-remarketing.php:212 src/backend-settings.php:714
-#: src/backend-sms.php:397 src/backend-sync.php:126
+#: src/backend-remarketing.php:216 src/backend-settings.php:724
+#: src/backend-sms.php:402 src/backend-sync.php:126
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
 
-#: src/backend-settings.php:59
+#: src/backend-settings.php:60
 msgid "NewsMAN Connection"
 msgstr "Connexion NewsMAN"
 
-#: src/backend-settings.php:63
+#: src/backend-settings.php:64
 msgid "API KEY"
 msgstr "CLÉ API"
 
-#: src/backend-settings.php:72
+#: src/backend-settings.php:73
 msgid "User ID"
 msgstr "ID utilisateur"
 
-#: src/backend-settings.php:81 src/backend-sms.php:102
+#: src/backend-settings.php:82 src/backend-sms.php:103
 msgid "Credentials Status"
 msgstr "Statut des identifiants"
 
-#: src/backend-settings.php:94 src/backend.php:70
+#: src/backend-settings.php:95 src/backend.php:70
 msgid "Reconfigure with Newsman Oauth ?"
 msgstr "Reconfigurer avec Newsman Oauth ?"
 
-#: src/backend-settings.php:95 src/backend.php:71
+#: src/backend-settings.php:96 src/backend.php:71
 msgid "Reconfigure with Newsman Oauth"
 msgstr "Reconfigurer avec Newsman Oauth"
 
-#: src/backend-settings.php:116
+#: src/backend-settings.php:117
 msgid "Send User IP Address"
 msgstr "Envoyer l'adresse IP de l'utilisateur"
 
-#: src/backend-settings.php:125
+#: src/backend-settings.php:126
 msgid "Server IP Address"
 msgstr "Adresse IP du serveur"
 
-#: src/backend-settings.php:131
+#: src/backend-settings.php:132
 msgid ""
 "Please set the public IP address of the server if the user IP address is not "
 "sent. NewsMAN subscribe to newsletter requires an IP address."
@@ -2849,11 +2884,11 @@ msgstr ""
 "l'utilisateur n'est pas envoyée. L'inscription à la newsletter NewsMAN "
 "nécessite une adresse IP."
 
-#: src/backend-settings.php:136
+#: src/backend-settings.php:137
 msgid "Import Authorize Header Name"
 msgstr "Nom de l'en-tête d'autorisation d'import"
 
-#: src/backend-settings.php:141
+#: src/backend-settings.php:142
 msgid ""
 "HTTP Header Authorization Name. Please set only alphanumeric characters and "
 "minus character."
@@ -2862,7 +2897,7 @@ msgstr ""
 "alphanumériques et le tiret."
 
 #. translators: 1: Link to NewsMAN
-#: src/backend-settings.php:146 src/backend-settings.php:173
+#: src/backend-settings.php:147 src/backend-settings.php:174
 #, php-format
 msgid ""
 "Please go to <a target=\"_blank\" href=\"%s\">newsman.app</a> in E-Commerce "
@@ -2871,15 +2906,15 @@ msgstr ""
 "Veuillez aller sur <a target=\"_blank\" href=\"%s\">newsman.app</a> dans E-"
 "Commerce &gt; Feeds et configurer l'autorisation d'en-tête."
 
-#: src/backend-settings.php:157 src/backend-settings.php:184
+#: src/backend-settings.php:158 src/backend-settings.php:185
 msgid "NewsMAN will be able to import product feeds securely."
 msgstr "NewsMAN pourra importer les flux de produits en toute sécurité."
 
-#: src/backend-settings.php:163
+#: src/backend-settings.php:164
 msgid "Import Authorize Header Key"
 msgstr "Clé de l'en-tête d'autorisation d'import"
 
-#: src/backend-settings.php:168
+#: src/backend-settings.php:169
 msgid ""
 "HTTP Header Authorization Key. Please set only alphanumeric characters and "
 "minus character."
@@ -2887,19 +2922,19 @@ msgstr ""
 "Clé d'autorisation HTTP Header. Veuillez n'utiliser que des caractères "
 "alphanumériques et le tiret."
 
-#: src/backend-settings.php:193
+#: src/backend-settings.php:194
 msgid "Newsletter Opt-in type"
 msgstr "Type d'opt-in à la newsletter"
 
-#: src/backend-settings.php:198
+#: src/backend-settings.php:199
 msgid "Opt-in"
 msgstr "Opt-in"
 
-#: src/backend-settings.php:201
+#: src/backend-settings.php:202
 msgid "Double Opt-in"
 msgstr "Double opt-in"
 
-#: src/backend-settings.php:204
+#: src/backend-settings.php:205
 msgid ""
 "Select the type of newsletter opt-in. Double Opt-in is recommended for "
 "newsletter subscriptions."
@@ -2907,17 +2942,17 @@ msgstr ""
 "Sélectionnez le type d'opt-in à la newsletter. Le double opt-in est "
 "recommandé pour les inscriptions à la newsletter."
 
-#: src/backend-settings.php:209
+#: src/backend-settings.php:210
 msgid "Confirmation email Form ID."
 msgstr "ID du formulaire de l'e-mail de confirmation."
 
-#: src/backend-settings.php:215
+#: src/backend-settings.php:216
 msgid "Form ID used for the confirmation email / form settings."
 msgstr ""
 "ID du formulaire utilisé pour les paramètres de l'e-mail de confirmation / "
 "formulaire."
 
-#: src/backend-settings.php:219
+#: src/backend-settings.php:220
 msgid ""
 "Forms can be created in <a target=\"_blank\" href=\"https://newsman.app/"
 "manager\">newsman.app</a> &gt; Forms."
@@ -2925,11 +2960,11 @@ msgstr ""
 "Les formulaires peuvent être créés dans <a target=\"_blank\" href=\"https://"
 "newsman.app/manager\">newsman.app</a> &gt; Formulaires."
 
-#: src/backend-settings.php:235
+#: src/backend-settings.php:236
 msgid "Anonymise in NewsMAN when users are deleted"
 msgstr "Anonymiser dans NewsMAN lorsque des utilisateurs sont supprimés"
 
-#: src/backend-settings.php:240
+#: src/backend-settings.php:241
 msgid ""
 "When a user is deleted, the email address is anonymised in the NewsMAN list. "
 "When this is off, the email address is unsubscribed instead. Tools > Erase "
@@ -2940,33 +2975,33 @@ msgstr ""
 "désabonnée à la place. Outils > Effacer les données personnelles anonymise "
 "toujours."
 
-#: src/backend-settings.php:245
+#: src/backend-settings.php:247
 msgid "Checkout Subscribe to Newsletter and SMS"
 msgstr "Abonnement à la newsletter et SMS lors du paiement"
 
-#: src/backend-settings.php:249
+#: src/backend-settings.php:251
 msgid "Enable Newsletter Checkbox"
 msgstr "Activer la case à cocher de la newsletter"
 
-#: src/backend-settings.php:254
+#: src/backend-settings.php:256
 msgid "Enable checkbox to subscribe to newsletter in checkout."
 msgstr ""
 "Activer la case à cocher pour s'inscrire à la newsletter lors du paiement."
 
-#: src/backend-settings.php:259
+#: src/backend-settings.php:261
 msgid "Newsletter Checkbox Label"
 msgstr "Libellé de la case à cocher de la newsletter"
 
-#: src/backend-settings.php:269
+#: src/backend-settings.php:271
 msgid "Is newsletter checkbox checked by default ?"
 msgstr "La case à cocher de la newsletter est-elle cochée par défaut ?"
 
-#: src/backend-settings.php:278
+#: src/backend-settings.php:280
 msgid "Enable SMS, sync phone numbers to your SMS list"
 msgstr ""
 "Activer les SMS, synchroniser les numéros de téléphone avec votre liste SMS"
 
-#: src/backend-settings.php:283
+#: src/backend-settings.php:285
 msgid ""
 "Enable subscribe after checkout to SMS list with order billing telephone "
 "number."
@@ -2974,67 +3009,67 @@ msgstr ""
 "Activer l'inscription après le paiement à la liste SMS avec le numéro de "
 "téléphone de facturation."
 
-#: src/backend-settings.php:288
+#: src/backend-settings.php:290
 msgid "Enable Order Status Checkbox"
 msgstr "Activer la case à cocher du statut de commande"
 
-#: src/backend-settings.php:293
+#: src/backend-settings.php:295
 msgid "Enable checkbox to send SMS about order status in checkout."
 msgstr ""
 "Activer la case à cocher pour envoyer un SMS sur le statut de la commande "
 "lors du paiement."
 
-#: src/backend-settings.php:298
+#: src/backend-settings.php:300
 msgid "Order Status Checkbox Label"
 msgstr "Libellé de la case à cocher du statut de commande"
 
-#: src/backend-settings.php:308
+#: src/backend-settings.php:310
 msgid "Is order status checkbox checked by default ?"
 msgstr "La case à cocher du statut de commande est-elle cochée par défaut ?"
 
-#: src/backend-settings.php:316
+#: src/backend-settings.php:318
 msgid "My Account Subscribe to Newsletter"
 msgstr "Mon compte - S'inscrire à la newsletter"
 
-#: src/backend-settings.php:325
+#: src/backend-settings.php:327
 msgid ""
 "Enable page and checkbox to subscribe to newsletter in customers account."
 msgstr ""
 "Activer la page et la case à cocher pour s'inscrire à la newsletter dans le "
 "compte client."
 
-#: src/backend-settings.php:330
+#: src/backend-settings.php:332
 msgid "Page Menu Label"
 msgstr "Libellé du menu de la page"
 
-#: src/backend-settings.php:336
+#: src/backend-settings.php:338
 msgid "The label on the link on the left side menu in customer account."
 msgstr "Le libellé du lien dans le menu de gauche du compte client."
 
-#: src/backend-settings.php:341
+#: src/backend-settings.php:343
 msgid "Page Title"
 msgstr "Titre de la page"
 
-#: src/backend-settings.php:347
+#: src/backend-settings.php:349
 msgid "The title of subscribe to newsletter page in customer account."
 msgstr ""
 "Le titre de la page d'inscription à la newsletter dans le compte client."
 
-#: src/backend-settings.php:352
+#: src/backend-settings.php:354
 msgid "Checkbox Label"
 msgstr "Libellé de la case à cocher"
 
-#: src/backend-settings.php:358
+#: src/backend-settings.php:360
 msgid "The label on subscribe to newsletter checkbox in customer account."
 msgstr ""
 "Le libellé de la case à cocher d'inscription à la newsletter dans le compte "
 "client."
 
-#: src/backend-settings.php:368
+#: src/backend-settings.php:371
 msgid "Use Elementor Integration"
 msgstr "Utiliser l'intégration Elementor"
 
-#: src/backend-settings.php:373
+#: src/backend-settings.php:376
 msgid ""
 "When enabled, the Newsman section appears on Elementor Pro Form widgets and "
 "Atomic Forms in the editor, and submissions push the email plus marked field "
@@ -3047,12 +3082,12 @@ msgstr ""
 "liste Newsman sélectionnée. Désactivez-la pour supprimer tous les contrôles "
 "d'éditeur Newsman et la prise en charge des soumissions pour Elementor."
 
-#: src/backend-settings.php:383 src/backend-settings.php:434
-#: src/backend-settings.php:490 src/backend-settings.php:542
+#: src/backend-settings.php:386 src/backend-settings.php:439
+#: src/backend-settings.php:497 src/backend-settings.php:550
 msgid "Export Subscribers from Form Submissions"
 msgstr "Exporter les abonnés depuis les soumissions de formulaire"
 
-#: src/backend-settings.php:388
+#: src/backend-settings.php:392
 msgid ""
 "When enabled, the Newsman subscriber.list API v1 endpoint pulls subscribers "
 "from Elementor Pro form submissions (wp_e_submissions) instead of from "
@@ -3063,17 +3098,17 @@ msgstr ""
 "(wp_e_submissions) au lieu des utilisateurs WordPress / commandes "
 "WooCommerce. Choisissez le formulaire source ci-dessous."
 
-#: src/backend-settings.php:393 src/backend-settings.php:444
-#: src/backend-settings.php:503 src/backend-settings.php:552
+#: src/backend-settings.php:397 src/backend-settings.php:450
+#: src/backend-settings.php:510 src/backend-settings.php:560
 msgid "Source Form"
 msgstr "Formulaire source"
 
-#: src/backend-settings.php:397 src/backend-settings.php:448
-#: src/backend-settings.php:507 src/backend-settings.php:556
+#: src/backend-settings.php:401 src/backend-settings.php:454
+#: src/backend-settings.php:514 src/backend-settings.php:564
 msgid "— select a form —"
 msgstr "— sélectionner un formulaire —"
 
-#: src/backend-settings.php:405
+#: src/backend-settings.php:409
 msgid ""
 "No Elementor forms are marked as newsletter forms yet. Open a form in the "
 "editor and turn on both \"Send to Newsman\" and \"Newsletter form\" to make "
@@ -3083,7 +3118,7 @@ msgstr ""
 "Ouvrez un formulaire dans l'éditeur et activez à la fois « Envoyer à Newsman "
 "» et « Formulaire newsletter » pour le rendre disponible ici."
 
-#: src/backend-settings.php:407
+#: src/backend-settings.php:411
 msgid ""
 "Only one form per store is supported. The 8-char ID shown matches what "
 "appears in Elementor admin - Submissions - Form column."
@@ -3092,11 +3127,11 @@ msgstr ""
 "affiché correspond à celui apparaissant dans Elementor admin - Submissions - "
 "colonne Form."
 
-#: src/backend-settings.php:419
+#: src/backend-settings.php:424
 msgid "Use Contact Form 7 Integration"
 msgstr "Utiliser l'intégration Contact Form 7"
 
-#: src/backend-settings.php:424
+#: src/backend-settings.php:429
 msgid ""
 "When enabled, the Newsman tab appears on Contact Form 7 forms in the editor "
 "(per-form list selection, email field, and properties), and submissions push "
@@ -3116,7 +3151,7 @@ msgstr ""
 "Flamingo pour conserver les soumissions et activer l'export des abonnés de "
 "l'API v1 depuis les formulaires CF7."
 
-#: src/backend-settings.php:439
+#: src/backend-settings.php:445
 msgid ""
 "When enabled, the Newsman subscriber.list API v1 endpoint pulls subscribers "
 "from Flamingo Inbound Messages of the selected Contact Form 7 form instead "
@@ -3126,7 +3161,7 @@ msgstr ""
 "abonnés depuis les messages Inbound Flamingo du formulaire Contact Form 7 "
 "sélectionné au lieu des utilisateurs WordPress / commandes WooCommerce."
 
-#: src/backend-settings.php:456
+#: src/backend-settings.php:462
 msgid ""
 "No Contact Form 7 forms are marked as newsletter forms yet. Open a CF7 form, "
 "go to the Newsman tab, and turn on both \"Send to Newsman\" and \"Newsletter "
@@ -3137,7 +3172,7 @@ msgstr ""
 "à la fois « Envoyer à Newsman » et « Formulaire newsletter » pour le rendre "
 "disponible ici."
 
-#: src/backend-settings.php:458
+#: src/backend-settings.php:464
 msgid ""
 "Only one form per store is supported. Flamingo persists every submission of "
 "the selected form to the flamingo_inbound channel matching the form slug."
@@ -3146,11 +3181,11 @@ msgstr ""
 "soumission du formulaire sélectionné dans le canal flamingo_inbound "
 "correspondant au slug du formulaire."
 
-#: src/backend-settings.php:470
+#: src/backend-settings.php:477
 msgid "Use WPForms Integration"
 msgstr "Utiliser l'intégration WPForms"
 
-#: src/backend-settings.php:475
+#: src/backend-settings.php:482
 msgid ""
 "When enabled, a Newsman section appears in the Settings panel of every "
 "WPForms form (per-form list selection, email field, and properties), and "
@@ -3165,7 +3200,7 @@ msgstr ""
 "tous les contrôles du constructeur Newsman et le traitement des soumissions "
 "pour WPForms."
 
-#: src/backend-settings.php:495
+#: src/backend-settings.php:502
 msgid ""
 "When enabled, the Newsman subscriber.list API v1 endpoint pulls subscribers "
 "from WPForms entries of the selected form instead of from WordPress users / "
@@ -3175,7 +3210,7 @@ msgstr ""
 "récupère les abonnés à partir des entrées WPForms du formulaire sélectionné "
 "au lieu des utilisateurs WordPress / commandes WooCommerce."
 
-#: src/backend-settings.php:497
+#: src/backend-settings.php:504
 msgid ""
 "WPForms Lite does not store form entries — only WPForms Pro persists them to "
 "the database. Without entries, this export source will return no rows. "
@@ -3186,7 +3221,7 @@ msgstr ""
 "aucune ligne. Installez ou passez à WPForms Pro pour utiliser cette "
 "fonctionnalité."
 
-#: src/backend-settings.php:515
+#: src/backend-settings.php:522
 msgid ""
 "No WPForms forms are marked as newsletter forms yet. Open a WPForms form, go "
 "to Settings - Newsman, and turn on both \"Send to Newsman\" and \"Newsletter "
@@ -3197,7 +3232,7 @@ msgstr ""
 "la fois « Envoyer à Newsman » et « Formulaire de newsletter » pour qu'il "
 "soit disponible ici."
 
-#: src/backend-settings.php:517
+#: src/backend-settings.php:524
 msgid ""
 "Only one form per store is supported. WPForms persists every submission of "
 "the selected form to wp_wpforms_entries (Pro only)."
@@ -3206,11 +3241,11 @@ msgstr ""
 "chaqueenvoi du formulaire sélectionné dans wp_wpforms_entries (Pro "
 "uniquement)."
 
-#: src/backend-settings.php:528
+#: src/backend-settings.php:536
 msgid "Use Gravity Forms Integration"
 msgstr "Utiliser l'intégration Gravity Forms"
 
-#: src/backend-settings.php:533
+#: src/backend-settings.php:541
 msgid ""
 "When enabled, a \"Newsman\" sub-page appears under each form's Form Settings "
 "menu (per-form list, segment, email field, and properties), and submissions "
@@ -3224,7 +3259,7 @@ msgstr ""
 "marqués à la liste Newsman sélectionnée. Désactivez pour supprimer la sous-"
 "page et arrêter le transfert pour Gravity Forms."
 
-#: src/backend-settings.php:547
+#: src/backend-settings.php:555
 msgid ""
 "When enabled, the Newsman subscriber.list API v1 endpoint pulls subscribers "
 "from Gravity Forms entries of the selected form instead of from WordPress "
@@ -3234,7 +3269,7 @@ msgstr ""
 "récupère les abonnés à partir des entrées Gravity Forms du formulaire "
 "sélectionné au lieu des utilisateurs WordPress / commandes WooCommerce."
 
-#: src/backend-settings.php:564
+#: src/backend-settings.php:572
 msgid ""
 "No Gravity Forms forms are marked as newsletter forms yet. Open a Gravity "
 "Forms form, go to Form Settings - Newsman, and turn on both \"Send to "
@@ -3245,7 +3280,7 @@ msgstr ""
 "Newsman et activez à la fois « Send to Newsman » et « Newsletter form » pour "
 "qu'il soit disponible ici."
 
-#: src/backend-settings.php:566
+#: src/backend-settings.php:574
 msgid ""
 "Only one form per store is supported. Gravity Forms persists every "
 "submission of the selected form to wp_gf_entry / wp_gf_entry_meta."
@@ -3253,20 +3288,20 @@ msgstr ""
 "Un seul formulaire par boutique est pris en charge. Gravity Forms persiste "
 "chaque envoi du formulaire sélectionné dans wp_gf_entry / wp_gf_entry_meta."
 
-#: src/backend-settings.php:576
+#: src/backend-settings.php:584
 msgid "Logging level"
 msgstr "Niveau de journalisation"
 
-#: src/backend-settings.php:585
+#: src/backend-settings.php:593
 msgid "No Logging"
 msgstr "Pas de journalisation"
 
-#: src/backend-settings.php:629
+#: src/backend-settings.php:637
 msgid "The log is in WooCommerce > Status > Logs, source newsman."
 msgstr ""
 "Le journal se trouve dans WooCommerce > État > Journaux, source newsman."
 
-#: src/backend-settings.php:631
+#: src/backend-settings.php:639
 msgid ""
 "Without WooCommerce, the log is written to the PHP error log of the server, "
 "or to wp-content/debug.log when WP_DEBUG_LOG is enabled. Each line starts "
@@ -3276,15 +3311,15 @@ msgstr ""
 "serveur, ou dans wp-content/debug.log lorsque WP_DEBUG_LOG est activé. "
 "Chaque ligne commence par [NewsMAN]."
 
-#: src/backend-settings.php:637
+#: src/backend-settings.php:645
 msgid "API Timeout"
 msgstr "Délai d'expiration de l'API"
 
-#: src/backend-settings.php:649
+#: src/backend-settings.php:657
 msgid "Enable Test User IP"
 msgstr "Activer l'IP utilisateur de test"
 
-#: src/backend-settings.php:654
+#: src/backend-settings.php:663
 msgid ""
 "Warning! Please do not use this IP address in production because it is used "
 "by API endpoint subscriber.saveSubscribe."
@@ -3292,15 +3327,15 @@ msgstr ""
 "Attention ! Veuillez ne pas utiliser cette adresse IP en production car elle "
 "est utilisée par le point de terminaison API subscriber.saveSubscribe."
 
-#: src/backend-settings.php:659
+#: src/backend-settings.php:668
 msgid "Test User IP address"
 msgstr "Adresse IP de l'utilisateur de test"
 
-#: src/backend-settings.php:670
+#: src/backend-settings.php:679
 msgid "Plugin Loaded Priority"
 msgstr "Priorité de chargement du plugin"
 
-#: src/backend-settings.php:676
+#: src/backend-settings.php:685
 msgid ""
 "NewsMAN plugin Woo Commerce hooks are loaded with add_action plugins_loaded "
 "and priority set in this configuration. Default is 20."
@@ -3309,16 +3344,16 @@ msgstr ""
 "plugins_loaded et la priorité définie dans cette configuration. La valeur "
 "par défaut est 20."
 
-#: src/backend-settings.php:687
+#: src/backend-settings.php:697
 msgid "Use action scheduler plugin for some of NewsMAN API actions."
 msgstr ""
 "Utiliser le plugin Action Scheduler pour certaines actions de l'API NewsMAN."
 
-#: src/backend-settings.php:692
+#: src/backend-settings.php:702
 msgid "Use Action Scheduler for Subscribe"
 msgstr "Utiliser Action Scheduler pour l'inscription"
 
-#: src/backend-settings.php:697
+#: src/backend-settings.php:707
 msgid ""
 "On storefront use action scheduler for subscribe to email and SMS lists "
 "actions."
@@ -3326,104 +3361,104 @@ msgstr ""
 "En vitrine, utiliser Action Scheduler pour les actions d'inscription aux "
 "listes e-mail et SMS."
 
-#: src/backend-settings.php:702
+#: src/backend-settings.php:712
 msgid "Use Action Scheduler for Unsubscribe"
 msgstr "Utiliser Action Scheduler pour la désinscription"
 
-#: src/backend-settings.php:707
+#: src/backend-settings.php:717
 msgid ""
 "On storefront use action scheduler for unsubscribe from email lists action."
 msgstr ""
 "En vitrine, utiliser Action Scheduler pour l'action de désinscription des "
 "listes e-mail."
 
-#: src/backend-sms.php:109
+#: src/backend-sms.php:110
 msgid "Please configure the credentials in Settings tab."
 msgstr "Veuillez configurer les identifiants dans l'onglet Paramètres."
 
-#: src/backend-sms.php:115
+#: src/backend-sms.php:116
 msgid "Use SMS"
 msgstr "Utiliser les SMS"
 
-#: src/backend-sms.php:123
+#: src/backend-sms.php:124
 msgid "Select SMS List"
 msgstr "Sélectionner la liste SMS"
 
-#: src/backend-sms.php:137
+#: src/backend-sms.php:139
 msgid "Please save a SMS list to start sending SMS."
 msgstr "Veuillez enregistrer une liste SMS pour commencer à envoyer des SMS."
 
-#: src/backend-sms.php:140
+#: src/backend-sms.php:142
 msgid "The SMS lists dropdown is displayed when Use SMS is enabled."
 msgstr ""
 "La liste déroulante des listes SMS s'affiche lorsque Utiliser les SMS est "
 "activé."
 
-#: src/backend-sms.php:146
+#: src/backend-sms.php:148
 msgid "SMS Message"
 msgstr "Message SMS"
 
-#: src/backend-sms.php:149
+#: src/backend-sms.php:151
 msgid "Order Status"
 msgstr "Statut de commande"
 
-#: src/backend-sms.php:152
+#: src/backend-sms.php:154
 msgid "Message / Variables"
 msgstr "Message / Variables"
 
-#: src/backend-sms.php:158
+#: src/backend-sms.php:160
 msgid "Pending"
 msgstr "En attente"
 
-#: src/backend-sms.php:158 src/backend-sms.php:174 src/backend-sms.php:190
-#: src/backend-sms.php:206 src/backend-sms.php:222 src/backend-sms.php:238
-#: src/backend-sms.php:254
+#: src/backend-sms.php:160 src/backend-sms.php:176 src/backend-sms.php:192
+#: src/backend-sms.php:208 src/backend-sms.php:224 src/backend-sms.php:240
+#: src/backend-sms.php:256
 msgid "Active"
 msgstr "Actif"
 
-#: src/backend-sms.php:162 src/backend-sms.php:178 src/backend-sms.php:194
-#: src/backend-sms.php:210 src/backend-sms.php:226 src/backend-sms.php:242
-#: src/backend-sms.php:258 src/backend-sms.php:282 src/backend-sms.php:309
-#: src/backend-sms.php:336
+#: src/backend-sms.php:164 src/backend-sms.php:180 src/backend-sms.php:196
+#: src/backend-sms.php:212 src/backend-sms.php:228 src/backend-sms.php:244
+#: src/backend-sms.php:260 src/backend-sms.php:285 src/backend-sms.php:313
+#: src/backend-sms.php:341
 msgid "Message"
 msgstr "Message"
 
-#: src/backend-sms.php:164 src/backend-sms.php:180 src/backend-sms.php:196
-#: src/backend-sms.php:212 src/backend-sms.php:228 src/backend-sms.php:244
-#: src/backend-sms.php:260 src/backend-sms.php:286 src/backend-sms.php:313
-#: src/backend-sms.php:340
+#: src/backend-sms.php:166 src/backend-sms.php:182 src/backend-sms.php:198
+#: src/backend-sms.php:214 src/backend-sms.php:230 src/backend-sms.php:246
+#: src/backend-sms.php:262 src/backend-sms.php:289 src/backend-sms.php:317
+#: src/backend-sms.php:345
 msgid "Variables"
 msgstr "Variables"
 
-#: src/backend-sms.php:174
+#: src/backend-sms.php:176
 msgid "Failed"
 msgstr "Échoué"
 
-#: src/backend-sms.php:190
+#: src/backend-sms.php:192
 msgid "On Hold"
 msgstr "En attente"
 
-#: src/backend-sms.php:206
+#: src/backend-sms.php:208
 msgid "Processing"
 msgstr "En cours de traitement"
 
-#: src/backend-sms.php:222
+#: src/backend-sms.php:224
 msgid "Completed"
 msgstr "Terminé"
 
-#: src/backend-sms.php:238
+#: src/backend-sms.php:240
 msgid "Refunded"
 msgstr "Remboursé"
 
-#: src/backend-sms.php:254
+#: src/backend-sms.php:256
 msgid "Canceled"
 msgstr "Annulé"
 
-#: src/backend-sms.php:269
+#: src/backend-sms.php:271
 msgid "(from official Cargus plugin)"
 msgstr "(depuis le plugin officiel Cargus)"
 
-#: src/backend-sms.php:277
+#: src/backend-sms.php:280
 msgid ""
 "Send SMS with Cargus AWB number. Adds an action in admin order view Order "
 "Actions to send the SMS message. The link will be displayed after the order "
@@ -3433,11 +3468,11 @@ msgstr ""
 "d'administration des commandes pour envoyer le message SMS. Le lien sera "
 "affiché une fois que la commande contient un AWB Cargus."
 
-#: src/backend-sms.php:296
+#: src/backend-sms.php:299
 msgid "(from official SamedayCourier plugin)"
 msgstr "(depuis le plugin officiel SamedayCourier)"
 
-#: src/backend-sms.php:304
+#: src/backend-sms.php:308
 msgid ""
 "Send SMS with SamedayCourier AWB number. Adds an action in admin order view "
 "Order Actions to send the SMS message. The link will be displayed after the "
@@ -3447,11 +3482,11 @@ msgstr ""
 "vue d'administration des commandes pour envoyer le message SMS. Le lien sera "
 "affiché une fois que la commande contient un AWB SamedayCourier."
 
-#: src/backend-sms.php:323
+#: src/backend-sms.php:327
 msgid "(from official FAN Courier plugin)"
 msgstr "(depuis le plugin officiel FAN Courier)"
 
-#: src/backend-sms.php:331
+#: src/backend-sms.php:336
 msgid ""
 "Send SMS with FAN Courier AWB number. Adds an action in admin order view "
 "Order Actions to send the SMS message. The link will be displayed after the "
@@ -3461,15 +3496,15 @@ msgstr ""
 "d'administration des commandes pour envoyer le message SMS. Le lien sera "
 "affiché une fois que la commande contient un AWB FAN Courier."
 
-#: src/backend-sms.php:349
+#: src/backend-sms.php:354
 msgid "SMS production debug"
 msgstr "Débogage SMS en production"
 
-#: src/backend-sms.php:353
+#: src/backend-sms.php:358
 msgid "Activate test mode"
 msgstr "Activer le mode test"
 
-#: src/backend-sms.php:357
+#: src/backend-sms.php:362
 msgid ""
 "The message will be sent to your specified phone and not to customer phone. "
 "SMS are sent on order status changes."
@@ -3477,23 +3512,23 @@ msgstr ""
 "Le message sera envoyé à votre téléphone spécifié et non au téléphone du "
 "client. Les SMS sont envoyés lors des changements de statut de commande."
 
-#: src/backend-sms.php:362
+#: src/backend-sms.php:367
 msgid "Phone for tests"
 msgstr "Téléphone pour les tests"
 
-#: src/backend-sms.php:365 src/backend-sms.php:376
+#: src/backend-sms.php:370 src/backend-sms.php:381
 msgid "Ex:"
 msgstr "Ex. :"
 
-#: src/backend-sms.php:369
+#: src/backend-sms.php:374
 msgid "SMS send test"
 msgstr "Test d'envoi de SMS"
 
-#: src/backend-sms.php:381
+#: src/backend-sms.php:386
 msgid "Test message"
 msgstr "Message de test"
 
-#: src/backend-sms.php:389 src/backend-sms.php:392
+#: src/backend-sms.php:394 src/backend-sms.php:397
 msgid "Send now"
 msgstr "Envoyer maintenant"
 

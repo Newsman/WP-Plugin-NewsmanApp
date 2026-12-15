@@ -5,7 +5,7 @@ Tags: newsman, email, subscribers, sync, newsletter
 Requires at least: 3.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.7.45
+Stable tag: 3.7.46
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Languages: English (US), Romanian
@@ -113,6 +113,13 @@ Go to Remarketing Tab and paste your NewsMAN Remarketing ID (you can find those 
 Login to your acccount on [https://www.newsman.com](https://www.newsman.com/ "Smart Email Service Provider - Send and track your newsletters") and go to `General Settings -> API Keys`. There is a list of generated API Keys. Generate a new API Key for the WordPress plugin.
 
 == Changelog ==
+
+= 3.7.46 =
+* Orders sent to NewsMAN in bulk (the order exports, the daily and monthly recurring exports, the export address and WP-CLI) keep the new NewsMAN rate limit of remarketing.saveOrders (30 calls a minute): one call now carries 1000 orders instead of 200, while the orders are still read from the database 200 at a time; the plugin makes at most 20 of these calls a minute for each NewsMAN account; the export jobs start a few seconds apart.
+* When the limit is reached, a background job schedules the remaining orders for later instead of waiting, and a call refused by NewsMAN for its rate limit is tried again a minute later (at most 10 times) instead of the orders being lost. Only "wp newsman send orders" waits, in the terminal. Nothing waits during checkout or any other page request: the order saved at checkout or on a status change (remarketing.saveOrder) is not limited and is sent at once as before.
+* WP-CLI: "wp newsman send orders" sends 1000 orders per call by default (--batch-size at most 1000).
+* Developers: new filters newsman_export_retriever_send_orders_read_page_size, newsman_export_retriever_send_orders_scheduled_page_size, newsman_export_retriever_send_orders_schedule_spacing and newsman_export_retriever_send_orders_rate_limit; the filter newsman_export_retriever_send_orders_batch_size now sets the orders per call.
+* Translations for the new texts. Tests for the change.
 
 = 3.7.45 =
 * Fix: a purchase was sent to NewsMAN twice when its first sending failed on the order received page (for example a short loss of connection) and the page was viewed again soon after. The order is now marked as sent once the purchase reaches NewsMAN, and the failed request is taken out of the NewsMAN tracker's retry queue so it is not sent later.
